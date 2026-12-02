@@ -30,3 +30,18 @@ def sqr(number:int):
 #         "number": number,
 #         "square": number ** 2
 #     }
+
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+class userschema(BaseModel):
+    name: str
+    age: int
+    email: str
+
+@app.post("/users", status_code=201)
+def userdetail(user: userschema):
+    return {
+    "message": "User created successfully",
+    "user": user.model_dump()
+}
